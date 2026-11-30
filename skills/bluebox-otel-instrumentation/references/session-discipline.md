@@ -2,11 +2,8 @@
 
 ## Finish in one session (Hard rule 11)
 
-Never end your turn while builds, traffic or verification are pending; poll to completion,
-verify, then report. In a non-interactive session, ending early IS the failure. Never wait
-through a background tool call: it ends your turn, and unattended there is no next turn, so
-wait in the foreground with a bounded loop
-and raise the tool's own timeout for a long command (`<compose> build`, a health wait, the
+In a non-interactive session, ending early IS the failure: a background tool call ends your
+turn, and unattended there is no next turn. Raise the tool's own timeout for a long command (`<compose> build`, a health wait, the
 batched `verify.sh ask`; Claude Code's Bash `timeout`, up to 600000 ms). The only legitimate
 stops are the asks this skill mandates: the scope question, the run offer when the plan did
 not grant it, the header question of Workflow step 4, and the fresh-window offer after a
@@ -26,8 +23,7 @@ whatever holds the port (`lsof -ti :<port> | xargs kill` and its kin). This hold
 repository's own notes (a CLAUDE.md, a README, a Makefile target).
 
 Stop what you started by its own PID, never by port or name (`pkill`, `killall`,
-`fuser -k`), and only while that PID is still yours: [verify.md](verify.md) § Start and
-stop has the commands, the check before every `kill`, the compose case and a lost PID.
+`fuser -k`): [verify.md](verify.md) § Start and stop.
 
 When the host blocks progress - disk full, a missing builder, the wrong architecture - say
 what blocks and what it would take, mark the affected services `blocked`, and continue with the rest.

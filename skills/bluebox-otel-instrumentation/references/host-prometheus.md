@@ -124,3 +124,9 @@ bluebox ask 'are metrics from the app /metrics scrape arriving in the last 15 mi
 ```
 
 - Missing metrics: check `cumulativetodelta` first.
+
+**Header and outcomes.** This collector takes its endpoint from Workflow step 2; its header
+sits in a Secret or its config, where you cannot test it: before the `bluebox ask`, ask whether it is
+set and take the answer, as Workflow step 4 does for the user's terminal; no header is `blocked`
+(`no_token`), nothing asked. No answer from `bluebox ask` is `blocked` (`verify_unreadable`),
+a collector never applied or started `blocked` (`not_started`), never verified.

@@ -52,11 +52,7 @@ send JSON and ingest answers **415** with nothing arriving. The Node recipe
 pipelines, with the `cumulativetodelta` processor on the metrics pipeline ([host-prometheus.md](host-prometheus.md) shows it), through
 the repo's extras/override config when it has one. Dual export to an old backend and Bluebox is a
 collector, not two exporters in the SDK. A [kubernetes.md](kubernetes.md) or
-[host-prometheus.md](host-prometheus.md) collector takes its endpoint from Workflow step 2;
-its header sits in a Secret or its config, where you cannot test it: before the `bluebox ask`, ask whether it is
-set and take the answer, as Workflow step 4 does for the user's terminal; no header is `blocked`
-(`no_token`), nothing asked. No answer from `bluebox ask` is `blocked` (`verify_unreadable`),
-a collector never applied or started `blocked` (`not_started`), never verified.
+[host-prometheus.md](host-prometheus.md) collector: that file has its header and outcome rules.
 
 ## Metric volume (Hard rule 13)
 

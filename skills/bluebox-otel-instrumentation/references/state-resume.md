@@ -50,10 +50,7 @@ next steps when anything is not `wired`.
 ## The readable record
 
 `state-update.py` renders `.bluebox/instrumentation-run.md` from the JSON
-at every call, replaced the same way: a header (repository without userinfo, revision,
-started, the environment, the verified scope, the deploy census, a five-entry progress line Scan · Plan · Instrument · Verify · Handover, status), a
-decisions table, then one section per step, `_pending_` until reached, Instrument led by the
-entries' own table. Never write it yourself. As each step's report prints, pass the same
+at every call. Never write it yourself. As each step's report prints, pass the same
 tables and lines on stdin (the table below), and each answer as a decision (rescopes and retests
 included), by `developer`, or `default` headless:
 
