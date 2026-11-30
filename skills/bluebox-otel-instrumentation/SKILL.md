@@ -12,7 +12,7 @@ description: >
   tracing", "OTel setup", "wire up telemetry for Bluebox".
 compatibility: Coding agents (Claude Code, Cursor, Windsurf, Copilot, Kiro, OpenCode, Codex)
 metadata:
-  version: "3.13.1"
+  version: "3.13.2"
   audience: coding-agent
 ---
 
@@ -118,8 +118,8 @@ question either, beyond the telemetry probe and the build-stage read.
 
 ## Hard rules
 
-Each rule is stated here once; the reference it names carries the full text and binds
-exactly as this line does.
+Each rule is here once; the reference it names has the full text and binds
+as this line does.
 
 1. **Never handle the ingest token, and never make a tool print it back**: not fetched,
    printed or written anywhere, and validating configuration counts as printing; an env
@@ -139,7 +139,9 @@ exactly as this line does.
 5. **Identity attributes.** `vcs.repository.url.full` + `vcs.ref.head.revision` from
    build-time values, `deployment.environment.name` from the plan table, cloud attributes
    where a detector exists ([export-contract.md](references/export-contract.md) § Identity
-   attributes).
+   attributes). Keep existing `service.namespace`; set one
+   (`OTEL_RESOURCE_ATTRIBUTES`, not source) only as the user states it, never inferred,
+   first saying a reporting service gets a new ID and baseline.
 6. **Self-disabling.** With no `OTEL_EXPORTER_OTLP_ENDPOINT` set, every service behaves
    exactly as before instrumentation ([export-contract.md](references/export-contract.md)).
 7. **Protocol is `http/protobuf` and metrics use delta temporality.** In Node the
