@@ -362,6 +362,9 @@
     },
     {
       "name": "MCP",
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
       "item": [
         {
           "name": "initialize",
