@@ -10,9 +10,9 @@ description: >
   logging, or for conceptual questions: that is generic work, not this skill.
   Triggers: "add OpenTelemetry", "instrument this service", "instrument this repo", "set up
   tracing", "OTel setup", "wire up telemetry for Bluebox".
-compatibility: Coding agents (Claude Code, Cursor, Windsurf, Copilot, Kiro, OpenCode, Codex)
+compatibility: Coding agents (Claude Code, Grok Build, Windsurf, Copilot, Kiro, OpenCode, Codex)
 metadata:
-  version: "3.13.2"
+  version: "3.13.3"
   audience: coding-agent
 ---
 

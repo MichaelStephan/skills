@@ -1,9 +1,9 @@
 ---
 name: bluebox-overview
 description: Teaches a coding agent what Bluebox is, when to invoke it, and how to phrase requests so the agent picks the right Bluebox skill — investigation, instrumentation, or monitoring.
-compatibility: Installed into coding agents by `bluebox setup`; compatible with Claude Code, Cursor, Windsurf, GitHub Copilot, Kiro, OpenCode, and Codex.
+compatibility: Installed into coding agents by `bluebox setup`; compatible with Claude Code, Grok Build, Windsurf, GitHub Copilot, Kiro, OpenCode, and Codex.
 metadata:
-  version: '1.6'
+  version: '1.7'
 ---
 
 # Bluebox Overview

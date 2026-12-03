@@ -1,9 +1,9 @@
 ---
 name: bluebox-investigation-context
 description: 'Retrieves a Bluebox investigation''s stored root-cause analysis for a GitHub ticket the investigation filed, so a coding agent builds on that evidence instead of re-deriving it from telemetry or the codebase. Use this only when the ticket you are picking up literally contains a `<!-- bluebox-task-id: <uuid> -->` marker — the machine-readable reference Bluebox writes into every issue it files. Then invoke it FIRST, before brainstorming, exploring the codebase, or planning the fix: extract the task UUID from that marker and run `bluebox ask --task-id <uuid> "<question>"` for the root cause, evidence, and recommended actions (chain follow-ups with `--conversation-id`), then build your plan on it. Do not use it for investigation-style or SRE incident issues that lack the marker — a report-like shape or a `dt-problem` marker alone is not a Bluebox reference and yields no task UUID to query. Triggers: "bluebox-task-id", "bluebox ask --task-id".'
-compatibility: Installed into coding agents by `bluebox setup`; compatible with Claude Code, Cursor, Windsurf, GitHub Copilot, Kiro, OpenCode, and Codex.
+compatibility: Installed into coding agents by `bluebox setup`; compatible with Claude Code, Grok Build, Windsurf, GitHub Copilot, Kiro, OpenCode, and Codex.
 metadata:
-  version: '0.2.1'
+  version: '0.2.2'
 ---
 
 # Bluebox Investigation Context
