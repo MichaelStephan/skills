@@ -12,7 +12,7 @@ the OTel registry that no library covers
 the framework, HTTP client and database driver, and name the reason in the recipe column.
 A service that already carries an SDK, an agent or its own OTLP client (`custom-otlp`)
 gets neither a second one nor a second log bridge. When services export to an in-stack collector, the plan has one row for that
-collector, wired as [export-contract.md](export-contract.md) § Protocol and temporality
+collector, wired as [export-contract.md](export-contract.md) § "Protocol and temporality"
 says, and new rows route to it too. The routed services are "verification only"
 rows with no files. In the closing table the collector's row carries the state of the
 services it routes: `reporting` when they report, else `blocked` with their reason. A

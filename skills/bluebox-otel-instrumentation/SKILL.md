@@ -187,7 +187,7 @@ as this line does.
    registry leaves the run wiring only (`registry_unreachable`), the OTLP endpoint stops it
    after build-verify (`endpoint_unreachable`).
 2. **Environment, then CLI** ([export-contract.md](references/export-contract.md) §
-   Endpoint and CLI ladder holds the detail). Look at the environment
+   Endpoint and CLI ladder (Workflow step 2)). Look at the environment
    first, never with `env` or `printenv` (Hard rule 1), the header for presence and scheme
    only; an exported endpoint IS the endpoint. Else the run's first CLI call, from the repository root:
    `BLUEBOX_JOURNEY_TYPE=instrumentation bluebox otlp-endpoint`; exit 1 or 2: keep wiring,
