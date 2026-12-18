@@ -138,9 +138,11 @@ Antigravity opens the Bluebox sign-in when it first connects to the `bluebox` MC
 
 ### Kiro
 
-Kiro installs Bluebox as a power: the MCP server, the skills and a guide for the agent ([INSTRUCTIONS.md](dev.kiro/INSTRUCTIONS.md)). Open the **Powers** panel, select **Add Custom Power**, choose **Import power from a repository URL** (**Import power from GitHub** before Kiro IDE 1.4.236) and enter `https://github.com/bluebox-hq/skills`. Kiro opens the Bluebox sign-in when it first connects.
+Kiro installs Bluebox as a power: the MCP server, the skills and a guide for the agent ([INSTRUCTIONS.md](kiro/dev.kiro/INSTRUCTIONS.md)). Open the **Powers** panel, select **Add Custom Power**, choose **Import power from a repository URL** (**Import power from GitHub** before Kiro IDE 1.4.236) and enter `https://github.com/bluebox-hq/skills/tree/main/kiro`. Kiro opens the Bluebox sign-in when it first connects.
 
 The power brings the skills with it. If you added them with `npx skills add bluebox-hq/skills --agent kiro-cli` before, remove those copies first, as in [Update and remove](#update-and-remove), so Kiro doesn't load each skill twice.
+
+If you imported `https://github.com/bluebox-hq/skills` without `/tree/main/kiro` before, you have the older power with the MCP server only. Remove it in the **Powers** panel and import the URL above.
 
 ## Update and remove
 
