@@ -10,7 +10,7 @@ To suggest a change to a skill, please [open an issue](https://github.com/bluebo
 
 Everything outside `skills/` lives only in this repository and welcomes pull requests. For anything beyond a small docs fix, please open an issue first.
 
-`kiro/skills/` is a generated copy of `skills/` for the Kiro power, so please don't edit it either. The release sync runs `.github/scripts/sync_kiro_skills.sh` after it replaces `skills/`, so both change in the same commit, and a CI check fails when they differ.
+`kiro/skills/` is a generated copy of `skills/` for the Kiro power, so please don't edit it either. The Bluebox release sync writes it in the same commit as `skills/`, and a CI check fails when they differ. If your pull request fails that check, it changed one of the two folders; undo that change instead of copying files.
 
 ## Plugin changes need a new version
 
