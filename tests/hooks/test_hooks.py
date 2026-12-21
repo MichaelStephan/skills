@@ -1,4 +1,4 @@
-"""Runs each case through hooks/hooks.json in every shell on PATH; HOOK_RUNNERS=sh,pwsh,powershell,powershell-nobash picks."""
+"""Runs each case through hooks/hooks.example.json in every shell on PATH; HOOK_RUNNERS=sh,pwsh,powershell,powershell-nobash picks."""
 
 import json
 import os
@@ -39,7 +39,7 @@ def load_nudges():
 
 
 def hook_command(event):
-    config = json.loads((HOOKS / "hooks.json").read_text(encoding="utf-8"))
+    config = json.loads((HOOKS / "hooks.example.json").read_text(encoding="utf-8"))
     return config["hooks"][event][0]["hooks"][0]["command"]
 
 
@@ -670,7 +670,7 @@ class HookCase:
 
 class StaticChecks(unittest.TestCase):
     def test_session_start_runs_on_startup_only(self):
-        config = json.loads((HOOKS / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+        config = json.loads((HOOKS / "hooks.example.json").read_text(encoding="utf-8"))["hooks"]
         self.assertEqual(sorted(config), ["SessionStart", "UserPromptSubmit"])
         self.assertEqual([g.get("matcher") for g in config["SessionStart"]], ["startup"])
         for event, groups in config.items():
@@ -682,11 +682,12 @@ class StaticChecks(unittest.TestCase):
             self.assertNotIn("shell", hook)
         self.assertEqual(hook_command("SessionStart"), hook_command("UserPromptSubmit"))
 
-    def test_plugin_declares_the_hooks_off_switch(self):
+    def test_plugin_does_not_load_the_hooks(self):
+        # Claude Code loads hooks/hooks.json on its own; the directory's validator refuses the hook commands.
+        self.assertFalse((HOOKS / "hooks.json").exists())
         manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-        option = manifest["userConfig"]["hooks_enabled"]
-        self.assertEqual(option["type"], "boolean")
-        self.assertIs(option["default"], True)
+        self.assertNotIn("hooks", manifest)
+        self.assertNotIn("hooks_enabled", manifest.get("userConfig", {}))
         self.assertIn("mcpServers", manifest)
 
     def test_nudges_file_has_every_moment(self):
