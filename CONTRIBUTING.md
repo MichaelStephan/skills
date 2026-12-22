@@ -16,7 +16,7 @@ Claude Code updates an installed plugin only when `version` in `.claude-plugin/p
 
 ## Claude Code hooks
 
-The plugin's hooks live in [hooks/](hooks/): `bluebox-hook.sh` runs on macOS, Linux and Windows with Git Bash, and `bluebox-hook.ps1` runs on Windows without it. Keep the two in step. `hooks/nudges.yaml` copies the nudges from the Bluebox source, so to change one, please open an issue, as for a skill.
+The plugin does not register these hooks: Anthropic's plugin directory does not accept the hook commands, so `hooks/hooks.example.json` is not named `hooks.json`, the file Claude Code loads on its own. Do not add a `hooks.json` or a `hooks` key to `.claude-plugin/plugin.json` without checking the directory's validation first. The scripts live in [hooks/](hooks/): `bluebox-hook.sh` runs on macOS, Linux and Windows with Git Bash, and `bluebox-hook.ps1` runs on Windows without it. Keep the two in step. `hooks/nudges.yaml` copies the nudges from the Bluebox source, so to change one, please open an issue, as for a skill.
 
 To run the tests, which need Python 3.8 or later and git:
 

@@ -80,7 +80,7 @@ You don't need the `bluebox` CLI. Once the marketplace is added, `/plugin instal
 
 To sign in, run `/mcp` in Claude Code, select `plugin:bluebox:bluebox` and log in to Bluebox. To get updates, turn on auto-update for the `bluebox` marketplace under `/plugin` → **Marketplaces**, or run `claude plugin update bluebox@bluebox`.
 
-In git repositories, the plugin adds two hooks. At session start, Claude gets a note on finding the repository's services in Bluebox. When a prompt looks like planning, debugging, a review or a deploy, Claude gets a one-line hint to check production first. To turn the hooks off and keep the skills and the MCP server, run `/plugin configure bluebox@bluebox` and turn off **Bluebox hooks**.
+The plugin gives Claude Code the skills and the MCP server. It registers no hooks, because Anthropic's plugin directory does not accept hook commands from this plugin. The scripts for the earlier session-start note and prompt hint stay in [hooks/](hooks/), with an example registration in `hooks/hooks.example.json`, but Claude Code does not load them.
 
 A headless run (`claude -p`) can't ask you to approve a tool. In CI, where nobody signed in to the plugin, the skills use the `bluebox` CLI, so allow its commands in the job:
 
@@ -118,7 +118,7 @@ To install the plugin in the Grok Build terminal UI, run:
 grok plugin install bluebox-hq/skills --trust
 ```
 
-This installs the skills and the `bluebox` MCP server. To sign in, run `/mcps` in the terminal UI, select `bluebox` and sign in to Bluebox in your browser. The plugin's hooks don't run in the terminal UI.
+This installs the skills and the `bluebox` MCP server. To sign in, run `/mcps` in the terminal UI, select `bluebox` and sign in to Bluebox in your browser.
 
 ### Devin
 
