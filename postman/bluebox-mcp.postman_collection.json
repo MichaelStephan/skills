@@ -101,6 +101,12 @@
             "value": "{{base_url}}/v1/mcp",
             "enabled": true,
             "send_as": "request_body"
+          },
+          {
+            "key": "client_id",
+            "value": "{{client_id}}",
+            "enabled": true,
+            "send_as": "request_body"
           }
         ]
       }
