@@ -10,9 +10,9 @@ description: >
   logging, or for conceptual questions: that is generic work, not this skill.
   Triggers: "add OpenTelemetry", "instrument this service", "instrument this repo", "set up
   tracing", "OTel setup", "wire up telemetry for Bluebox".
-compatibility: Coding agents (Claude Code, Cursor, Windsurf, Copilot, Kiro, OpenCode, Codex)
+compatibility: Coding agents (Claude Code, Grok Build, Windsurf, Copilot, Kiro, OpenCode, Codex)
 metadata:
-  version: "3.12.0"
+  version: "3.13.3"
   audience: coding-agent
 ---
 
@@ -96,7 +96,8 @@ Your first response is the plan the developer approves:
    starting anything. The Runtime line narrows the options (no usable runtime, a daemon
    to start) as [probes.md](references/probes.md) states. With
    a question tool (`AskUserQuestion` in Claude Code) ask through it; keep the question
-   text sparse: one status line, one compact line per item, the question.
+   text sparse: one status line, one compact line per item, the question. Say in it that
+   levels 2 and 3 send metrics, which count against the plan's metric quota (Hard rule 13).
    The rules table follows the plan
    table in both paths: before the question when one is asked, before the "Taking level
    N" line when not. Without such a tool, ask in plain text and **stop and wait**.
@@ -117,8 +118,8 @@ question either, beyond the telemetry probe and the build-stage read.
 
 ## Hard rules
 
-Each rule is stated here once; the reference it names carries the full text and binds
-exactly as this line does.
+Each rule is here once; the reference it names has the full text and binds
+as this line does.
 
 1. **Never handle the ingest token, and never make a tool print it back**: not fetched,
    printed or written anywhere, and validating configuration counts as printing; an env
@@ -138,7 +139,9 @@ exactly as this line does.
 5. **Identity attributes.** `vcs.repository.url.full` + `vcs.ref.head.revision` from
    build-time values, `deployment.environment.name` from the plan table, cloud attributes
    where a detector exists ([export-contract.md](references/export-contract.md) § Identity
-   attributes).
+   attributes). Keep existing `service.namespace`; set one
+   (`OTEL_RESOURCE_ATTRIBUTES`, not source) only as the user states it, never inferred,
+   first saying a reporting service gets a new ID and baseline.
 6. **Self-disabling.** With no `OTEL_EXPORTER_OTLP_ENDPOINT` set, every service behaves
    exactly as before instrumentation ([export-contract.md](references/export-contract.md)).
 7. **Protocol is `http/protobuf` and metrics use delta temporality.** In Node the
@@ -172,6 +175,9 @@ exactly as this line does.
     else: never kill by port or name, whatever the repository's notes say; a bound port
     means another port or a report; no `sudo` on the host, no elevated change in the runtime's VM
     ([session-discipline.md](references/session-discipline.md)).
+13. **Metrics count against the plan's quota.** Runtime metrics stay off unless the request
+    asks for them, committed config keeps the SDK's 60 s export interval or more, and you add
+    no metric flush of your own ([export-contract.md](references/export-contract.md) § Metric volume).
 
 ## Workflow
 
@@ -181,7 +187,7 @@ exactly as this line does.
    registry leaves the run wiring only (`registry_unreachable`), the OTLP endpoint stops it
    after build-verify (`endpoint_unreachable`).
 2. **Environment, then CLI** ([export-contract.md](references/export-contract.md) §
-   Endpoint and CLI ladder holds the detail). Look at the environment
+   Endpoint and CLI ladder (Workflow step 2)). Look at the environment
    first, never with `env` or `printenv` (Hard rule 1), the header for presence and scheme
    only; an exported endpoint IS the endpoint. Else the run's first CLI call, from the repository root:
    `BLUEBOX_JOURNEY_TYPE=instrumentation bluebox otlp-endpoint`; exit 1 or 2: keep wiring,
@@ -257,7 +263,7 @@ lines before you wait (`verify.sh logs …`), fix, restart, read again; settle;
 then ONE batched ask, `verify.sh ask …` scoped to the recorded environment
 name (`bluebox ask` by hand only where the script is missing). Every count you quote names that scope, and a scoped count is never
 compared with an unscoped one. Never report `reporting` for a service you saw no signal
-from. Before finishing: the secrets scan, the verification table into the record
+from. Before finishing: the secrets scan, `verify.sh intervals`, the verification table into the record
 (`--step verify`), and the fresh-window offer after a blocked window.
 
 ## Closing summary (fixed shape)
