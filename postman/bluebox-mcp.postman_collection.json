@@ -2,7 +2,7 @@
   "info": {
     "name": "Bluebox MCP server",
     "_postman_id": "6c3f8a2e-4b1d-4f7a-9e5c-2d8b7a1f0c34",
-    "description": "Requests for the [Bluebox MCP server](https://docs.bluebox.ai/mcp-server) at `https://app.bluebox.ai/v1/mcp`: JSON-RPC over Streamable HTTP.\n\n**Sign in with OAuth**\n\n1. Send **Setup \u2192 Register the Postman client** first. It saves `client_id`, which **Get New Access Token** needs: without it, sign-in fails with \"Cannot sign in: The app that sent you here is not registered or has been disabled.\" A registration that never gets a token is deleted after 30 days; if sign-in shows that message later, send Register again.\n2. On the collection's **Authorization** tab, select **Get New Access Token** and sign in to Bluebox in the window that opens.\n3. Send the requests in **MCP**.\n\n**Use an access token**\n\nWhere a browser can't open, [create an access token](https://docs.bluebox.ai/mcp-server#create-an-access-token) and set it as `access_token` in a Postman environment, as the **current value** only. Postman syncs and exports initial values, so never put the token there. When `access_token` is set, every request sends it as a bearer token instead of the OAuth token.\n\n**Variables**\n\nCalls without `workspace_id` use your default workspace. `list_workspaces` fills `workspace_id` when it is empty. When you change `workspace_id`, in the collection or in an environment, the other IDs are cleared, because they belong to one workspace.\n\n- `entity_id` scopes `ask` and `repository_id` filters `list_investigations`. Neither is filled for you: `list_services` and `list_repositories` log the IDs to the Postman console, and you copy the one you mean.\n- `list_investigations` saves the newest `investigation_id` and logs which one it is.\n- `ask` saves `conversation_id`.\n\nEmpty variables are left out of tool calls. Requests that need `conversation_id` or `investigation_id` are skipped while it is empty, so a follow-up never starts a new metered run by accident.\n\n`ask` starts a Bluebox run that counts against the workspace's AI usage. Every other tool only reads.\n",
+    "description": "Requests for the [Bluebox MCP server](https://docs.bluebox.ai/mcp-server) at `https://app.bluebox.ai/v1/mcp`: JSON-RPC over Streamable HTTP.\n\n**Sign in with OAuth**\n\n1. Send **Setup \u2192 Register the Postman client** first. It saves `client_id`, which **Get New Access Token** needs: without it, sign-in fails with \"Cannot sign in: The app that sent you here is not registered or has been disabled.\" A registration that never gets a token is deleted after 30 days; if sign-in shows that message later, send Register again.\n2. On the collection's **Authorization** tab, select **Get New Access Token** and sign in to Bluebox in the window that opens.\n3. Send the requests in **MCP**.\n\n**Use an access token**\n\nWhere a browser can't open, [create an access token](https://docs.bluebox.ai/mcp-server#create-an-access-token) and set it as `access_token` in a Postman environment, as the **current value** only. Postman syncs and exports initial values, so never put the token there. When `access_token` is set, every request sends it as a bearer token instead of the OAuth token.\n\n**Variables**\n\nCalls without `workspace_id` use your default workspace. `list_workspaces` fills `workspace_id` when it is empty. When you change `workspace_id`, in the collection or in an environment, the other IDs are cleared, because they belong to one workspace.\n\n- `entity_id` scopes `ask` and `repository_id` filters `list_investigations`. Neither is filled for you: `list_services` and `list_repositories` log the IDs to the Postman console, and you copy the one you mean.\n- `list_investigations` saves the newest `investigation_id` and logs which one it is.\n- `ask` saves `conversation_id`.\n- `resolve_link` reads `link`: paste a Bluebox link, an ID or an INV code there. It is not filled for you.\n\nEmpty variables are left out of tool calls. Requests that need `conversation_id`, `investigation_id` or `link` are skipped while it is empty, so a follow-up never starts a new metered run by accident.\n\n`ask` starts a Bluebox run that counts against the workspace's AI usage. Every other tool only reads.\n",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -129,12 +129,12 @@
           "}",
           "",
           "// Without its ID, ask (follow-up) and ask (about an investigation) would start a new",
-          "// metered run, and get_ask_result and get_investigation would fail: skip the request.",
-          "const needs = { conversation_id: 'ask', investigation_id: 'list_investigations' };",
+          "// metered run, and get_ask_result, get_investigation and resolve_link would fail: skip the request.",
+          "const needs = { conversation_id: 'Send ask first.', investigation_id: 'Send list_investigations first.', link: 'Set link to a Bluebox link, an ID or an INV code.' };",
           "const raw = (pm.request.body && pm.request.body.raw) || '';",
           "Object.keys(needs).forEach((k) => {",
           "    if (raw.includes('{{' + k + '}}') && !pm.variables.get(k)) {",
-          "        console.warn('Skipped: ' + k + ' is empty. Send ' + needs[k] + ' first.');",
+          "        console.warn('Skipped: ' + k + ' is empty. ' + needs[k]);",
           "        pm.execution.skipRequest();",
           "    }",
           "});",
@@ -286,6 +286,10 @@
       "value": ""
     },
     {
+      "key": "link",
+      "value": ""
+    },
+    {
       "key": "ids_workspace_id",
       "value": ""
     }
@@ -382,6 +386,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -413,6 +421,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -444,6 +456,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -475,6 +491,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -506,6 +526,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -519,6 +543,41 @@
               }
             },
             "description": "Lists services with `health` and `problem_count`, and logs each `entity_id` to the console. Copy the one you mean into the `entity_id` variable to scope `ask`. Optional filters: `health` (healthy, degraded, unknown), `has_problems`, `repository_url`, `service_name`, `environment`, `search`, `cursor`."
+          }
+        },
+        {
+          "name": "resolve_link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/event-stream"
+              },
+              {
+                "key": "MCP-Protocol-Version",
+                "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
+              }
+            ],
+            "url": "{{base_url}}/v1/mcp",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"resolve_link\",\n    \"arguments\": {\n      \"workspace_id\": \"{{workspace_id}}\",\n      \"input\": \"{{link}}\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Turns a Bluebox link, a bare ID or an INV code into the item it names and the tool call that reads it. Set `{{link}}` first; the request is skipped while it is empty. A link names its own workspace, which wins over `workspace_id`."
           }
         },
         {
@@ -537,6 +596,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -568,6 +631,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -599,6 +666,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -630,6 +701,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -661,6 +736,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
@@ -692,6 +771,10 @@
               {
                 "key": "MCP-Protocol-Version",
                 "value": "{{protocol_version}}"
+              },
+              {
+                "key": "X-Bluebox-Install",
+                "value": "postman-collection"
               }
             ],
             "url": "{{base_url}}/v1/mcp",
